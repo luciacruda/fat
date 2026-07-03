@@ -215,6 +215,7 @@
       max-width: 520px;
     }
 
+
     /* ── ETIQUETA ── */
     .sec-label {
       font-family: var(--cruda);
@@ -315,8 +316,8 @@
       align-items: start;
     }
     #fat-inicial   { grid-column: 1; grid-row: 1; }
-    #sesiones      { grid-column: 2; grid-row: 1 / span 2; }
-    #proximamente  { grid-column: 1; grid-row: 2; }
+    #sesiones      { grid-column: 2; grid-row: 1; }
+    #proximamente  { grid-column: 1 / span 2; grid-row: 2; }
 
     .propuesta {
       background: var(--papel-alt);
@@ -369,12 +370,20 @@
       margin-top: 28px;
     }
 
-    .proximamente-aviso {
+    .propuesta-estado {
       font-size: 12px;
       font-style: italic;
       opacity: 0.4;
       display: block;
       margin-bottom: 28px;
+    }
+
+    #proximamente {
+      border: 1px dashed var(--linea);
+      background: var(--papel);
+      padding: 8px;
+      width: fit-content;
+      justify-self: start;
     }
 
     /* ── FORMULARIO ── */
@@ -432,11 +441,57 @@
     }
 
     /* ── SOBRE ── */
+    .sobre-retrato {
+      width: 160px;
+      float: left;
+      margin: 4px 24px 12px 0;
+      shape-outside: margin-box;
+    }
+
     .sobre-texto {
       font-size: 17px;
       line-height: 1.95;
       margin-bottom: 20px;
       max-width: 520px;
+    }
+
+    .sobre-texto-cursiva {
+      font-style: italic;
+    }
+
+    .sobre-texto-intro {
+      margin-bottom: 44px;
+    }
+
+    .sobre-formaciones-intro {
+      clear: left;
+      color: var(--acento);
+      font-style: italic;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    .sobre-formaciones {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      max-width: 520px;
+    }
+
+    .sobre-formaciones li {
+      font-size: 17px;
+      line-height: 1.7;
+      border-bottom: 1px solid var(--linea);
+      padding: 8px 0;
+    }
+
+    .sobre-formaciones li::before {
+      content: "· ";
+      color: var(--acento);
+    }
+
+    .sobre-formaciones li:first-child {
+      border-top: 1px solid var(--linea);
     }
 
     /* ── BLOG ── */
@@ -684,7 +739,7 @@
           </a>
           <a href="#sesiones" class="nav-item">
             <span class="nav-num">—</span>
-            <span class="nav-nombre">sesiones 1:1</span>
+            <span class="nav-nombre">Laboratorio FAT</span>
           </a>
           <a href="#proximamente" class="nav-item">
             <span class="nav-num">—</span>
@@ -775,29 +830,26 @@
         <!-- FAT INICIAL -->
         <div class="propuesta" id="fat-inicial">
           <span class="propuesta-num">02.1 · FAT Inicial</span>
-          <h2 class="propuesta-titulo">La primera puerta</h2>
+          <h2 class="propuesta-titulo">FAT Inicial</h2>
           <span class="propuesta-detalle">proceso individual · 5 sesiones de 60 min · semanal · online</span>
-          <p class="propuesta-texto">Hay una forma de mirar que ya existe antes de aprender técnica. El problema es que rara vez la habitamos: estamos tan ocupadas buscando la imagen correcta que no llegamos a ver lo que ya estamos viendo.</p>
-          <p class="propuesta-texto">FAT Inicial es el primer espacio para empezar a trabajar desde ahí. La puerta a ver y habitar la fotografía desde un lugar arteterapéutico.</p>
-          <a href="inicial.html" class="propuesta-cta">ver FAT Inicial →</a>
+          <span class="propuesta-estado">Disponible ahora</span>
+          <a href="inicial.html" class="propuesta-cta">saber más →</a>
         </div>
 
-        <!-- SESIONES 1:1 -->
+        <!-- LABORATORIO FAT -->
         <div class="propuesta" id="sesiones">
           <span class="propuesta-num">02.2 · Sesiones individuales</span>
-          <h2 class="propuesta-titulo">Arteterapia fotográfica</h2>
-          <span class="propuesta-detalle">proceso individual · 5 sesiones de 60 min · online</span>
-          <p class="propuesta-texto">Las sesiones se construyen una sobre la otra, con lo que cada persona trae: imágenes, sentires, intereses, o cosas que no terminan de definirse. La constelación que va tomando forma empieza a tener un lenguaje propio.</p>
-          <p class="propuesta-texto">Antes del primer encuentro propongo un ejercicio para empezar a reflexionar, y una forma de entender qué trae a cada persona por aquí. La primera sesión es la única pautada: nos encontramos, vemos desde dónde tiene sentido trabajar. Las propuestas son abiertas: podés hacer una, todas, ninguna. Lo que hagas es materia prima para el siguiente encuentro. Lo que no hagas también nos da información.</p>
-          <p class="propuesta-texto">Entre sesiones hay sostén: un espacio de diálogo para lo que vaya apareciendo, lo que se mueve, lo que todavía no termina de asentarse.</p>
-          <a href="sesiones.html" class="propuesta-cta">ver sesiones →</a>
+          <h2 class="propuesta-titulo">Laboratorio FAT</h2>
+          <span class="propuesta-detalle">proceso individual · sesiones sueltas de 60 min · online</span>
+          <span class="propuesta-estado">Disponible ahora</span>
+          <a href="sesiones.html" class="propuesta-cta">saber más →</a>
         </div>
 
         <!-- PRÓXIMAMENTE -->
         <div class="propuesta" id="proximamente">
           <span class="propuesta-num">03.3 · Espacios grupales</span>
           <h2 class="propuesta-titulo">FAT uno y FAT dos</h2>
-          <span class="proximamente-aviso">Próximamente</span>
+          <span class="propuesta-estado">Próximamente</span>
           <p class="propuesta-texto">La FAT ya tiene un camino trazado hacia adelante. FAT 1 y FAT 2 son dos espacios grupales en proceso de construcción: nacieron de años de práctica propia y de acompañamiento, y van a abrirse cuando el tiempo lo permita.</p>
           <p class="propuesta-texto">Si querés saber cuándo se abren, dejá tu email.</p>
 
@@ -820,9 +872,24 @@
     <section id="sobre">
       <div class="contenedor">
         <span class="sec-label"><span class="sec-num">03 ·</span> Sobre la FAT</span>
-        <p class="sobre-texto">La Fotografía Arteterapéutica (FAT) es una metodología creada por <a href="https://luciacruda.com" target="_blank" rel="noopener">Lucía CRUDA</a>, arteterapeuta y fotógrafa con más de 18 años de práctica.</p>
-        <p class="sobre-texto">De su propia práctica creativa emergió la pregunta que da origen al método: qué ocurre en la fotografía por debajo de la imagen, en el cuerpo y en la mente de quien dispara, edita, vuelve al archivo. Esa pregunta dio forma a la FAT: una metodología que investiga el proceso fotográfico como espacio de conocimiento interior.</p>
-        <p class="sobre-texto">La FAT cruza la práctica fotográfica con la arteterapia y las artes expresivas, con el trabajo somático y con la investigación desde la experiencia vivida. No es un marco teórico aplicado a la fotografía: es una metodología que emergió de adentro hacia afuera, de la práctica hacia el nombre.</p>
+        <p class="sobre-texto sobre-texto-intro">La Fotografía Arteterapéutica (FAT) es una metodología creada por <a href="https://luciacruda.com" target="_blank" rel="noopener">Lucía CRUDA</a>.</p>
+        <img src="retrato-lucia.jpg" alt="Lucía CRUDA" class="sobre-retrato">
+        <p class="sobre-texto sobre-texto-cursiva">Fotografío desde que tengo memoria. La cámara es mi compañera de vida, la forma en la que transito el mundo, lo entiendo, lo resignifico.</p>
+        <p class="sobre-texto sobre-texto-cursiva">El yoga llegó como una herramienta, preparando el cuerpo para todo lo que vendría. En 2008 la fotografía tomó un rol protagonista: carrera, profesión, búsqueda de vida. Sin darme cuenta, ese mismo año fue también el inicio de una vida más consciente.</p>
+        <p class="sobre-texto sobre-texto-cursiva">De esa práctica creativa emergió la pregunta que da origen al método: qué ocurre en la fotografía por debajo de la imagen, en el cuerpo y en la mente de quien dispara, edita, vuelve al archivo. Esa pregunta dio forma a la FAT: una metodología que investiga el proceso fotográfico como espacio de conocimiento interior.</p>
+        <p class="sobre-texto sobre-texto-cursiva">La FAT cruza la práctica fotográfica con la arteterapia y las artes expresivas, con el trabajo somático y con la investigación desde la experiencia vivida. No es un marco teórico aplicado a la fotografía: es una metodología que emergió de adentro hacia afuera, de la práctica hacia el nombre.</p>
+        <p class="sobre-texto sobre-formaciones-intro">Algunas de las formaciones que me han llevado hasta aquí:</p>
+        <ul class="sobre-formaciones">
+          <li>Fotografía técnica analógica y de moda</li>
+          <li>Autorretrato y laboratorios fotográficos propios</li>
+          <li>Artes Expresivas Comunitarias</li>
+          <li>Arteterapia Junguiana</li>
+          <li>Psicoterapia Junguiana</li>
+          <li>Hatha Yoga</li>
+          <li>Yoga Terapéutico</li>
+          <li>Yoga Sensible al Trauma</li>
+          <li>EC-EXAAT (Embodiment-Centered Expressive Arts Therapy for Trauma)</li>
+        </ul>
         <p class="sobre-texto">Obra, formación y trayectoria artística: <a href="https://luciacruda.com" target="_blank" rel="noopener">luciacruda.com</a></p>
       </div>
     </section>
@@ -839,7 +906,7 @@
     <!-- LISTA -->
     <section id="lista">
       <div class="contenedor">
-        <span class="sec-label"><span class="sec-num">05 ·</span> Lista</span>
+        <span class="sec-label"><span class="sec-num">05 ·</span> Lista de correo</span>
         <p style="font-size:17px; line-height:1.95; max-width:480px; opacity:0.6; margin-bottom:28px;">estoy en un momento de investigación interna pero cada tanto comparto algo. si quieres recibirlo, deja tu correo.</p>
         <form class="formulario-proximamente" action="https://app.kit.com/forms/9535260/subscriptions" method="POST" target="_blank">
           <div class="campo-wrap">
